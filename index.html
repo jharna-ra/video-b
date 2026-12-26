@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ObjectErase AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">ObjectErase <span>AI</span></div>
+  <p>Intelligent video object removal</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Upload video</h2>
+    <input type="file" id="videoInput" accept="video/*">
+    <div class="video-stage" id="videoStage">
+      <video id="video" controls></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="controls">
+      <button id="prev">Previous frame</button>
+      <button id="next">Next frame</button>
+      <button id="clear" class="secondary">Clear selection</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Select unwanted object</h2>
+    <p>Pause the video and draw a rectangle around the object.</p>
+    <p id="selectionStatus">No object selected.</p>
+  </section>
+
+  <section class="card">
+    <h2>AI processing</h2>
+    <label for="backend">Backend URL</label>
+    <input id="backend" type="url"
+      placeholder="https://your-ai-server.example.com">
+    <button id="process">Remove object</button>
+    <div id="status" role="status"></div>
+    <a id="download" hidden>Download processed video</a>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
